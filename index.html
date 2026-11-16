@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>武汉金豆子网络科技有限公司 — APP 开发 · APP 上线 · 自营产品</title>
+<meta name="description" content="武汉金豆子网络科技有限公司，专注 APP 开发、APP 上架与交付，并持续研发自营产品：五马棋、经典扫雷。">
+<meta name="theme-color" content="#12141a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2312141a'/%3E%3Cellipse cx='32' cy='34' rx='15' ry='18' fill='%23d9a441'/%3E%3Cellipse cx='27' cy='28' rx='5' ry='7' fill='%23f2cf85'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #12141a;
+    --ink-soft: #2a2e38;
+    --muted: #5f6472;
+    --line: #e6e2d8;
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --gold: #b9852e;
+    --gold-bright: #d9a441;
+    --gold-soft: #f6e9cf;
+    --chess: #8a5a2b;
+    --mine: #000080;
+    --radius: 16px;
+    --max: 1120px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ============ Header ============ */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(247, 245, 240, 0.88);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid rgba(230, 226, 216, 0.9);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 68px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--ink);
+    flex: none;
+  }
+
+  .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+  .brand-text strong { font-size: 15.5px; }
+  .brand-text span {
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    font-size: 14.5px;
+  }
+
+  .nav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+    transition: color .18s ease, border-color .18s ease;
+  }
+
+  .nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .nav .nav-cta {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .nav .nav-cta:hover { background: var(--gold); color: #fff; }
+
+  /* ============ Hero ============ */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(900px 420px at 78% -10%, rgba(217, 164, 65, 0.28), transparent 65%),
+      radial-gradient(700px 380px at 8% 110%, rgba(217, 164, 65, 0.12), transparent 60%),
+      linear-gradient(160deg, #141821 0%, #1c2029 58%, #242935 100%);
+    color: #fff;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.7), transparent 88%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.7), transparent 88%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    padding: 96px 24px 88px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    letter-spacing: 1.6px;
+    color: var(--gold-bright);
+    border: 1px solid rgba(217, 164, 65, 0.35);
+    background: rgba(217, 164, 65, 0.08);
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 26px;
+  }
+
+  .hero h1 {
+    margin: 0 0 22px;
+    font-size: clamp(34px, 5.4vw, 58px);
+    line-height: 1.18;
+    letter-spacing: -1px;
+    font-weight: 700;
+    max-width: 760px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold-bright);
+  }
+
+  .hero-lead {
+    margin: 0 0 38px;
+    max-width: 620px;
+    font-size: clamp(15.5px, 1.6vw, 17.5px);
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+
+  .btn:hover { transform: translateY(-1px); }
+
+  .btn-primary { background: var(--gold-bright); color: #20180a; }
+  .btn-primary:hover { background: #e8b455; }
+
+  .btn-ghost {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.08); }
+
+  .hero-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-top: 64px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 780px;
+  }
+
+  .hero-point strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .hero-point span { font-size: 13px; color: rgba(255, 255, 255, 0.55); }
+
+  /* ============ Sections ============ */
+  section { padding: 88px 0; scroll-margin-top: 68px; }
+  section.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  .section-head { max-width: 720px; margin-bottom: 44px; }
+
+  .section-label {
+    display: block;
+    font-size: 11.5px;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .section-head h2 {
+    margin: 0 0 14px;
+    font-size: clamp(25px, 3.2vw, 34px);
+    line-height: 1.3;
+    letter-spacing: -0.4px;
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+
+  /* ============ Services ============ */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+
+  .service-card:hover {
+    border-color: rgba(185, 133, 46, 0.45);
+    box-shadow: 0 14px 36px rgba(30, 26, 18, 0.07);
+    transform: translateY(-2px);
+  }
+
+  .service-card.core {
+    background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+    border-color: #eee2c8;
+  }
+
+  .service-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+
+  .service-card h3 { margin: 0 0 8px; font-size: 18px; }
+
+  .service-card p {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .tag {
+    font-size: 12px;
+    color: #7a6034;
+    background: #f8f1e2;
+    border: 1px solid #efe2c8;
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+
+  .outsourcing {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 26px 30px;
+  }
+
+  .outsourcing h3 { margin: 0 0 4px; font-size: 17px; }
+  .outsourcing p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.62); }
+
+  .outsourcing a {
+    flex: none;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold-bright);
+    border: 1px solid rgba(217, 164, 65, 0.45);
+    border-radius: 10px;
+    padding: 9px 16px;
+  }
+
+  .outsourcing a:hover { background: rgba(217, 164, 65, 0.12); }
+
+  /* ============ Products ============ */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 22px;
+  }
+
+  .product-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 30px 30px 26px;
+    transition: box-shadow .22s ease, transform .22s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 46px rgba(30, 26, 18, 0.1);
+  }
+
+  .product-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+
+  .product-chess::before { background: linear-gradient(90deg, #8a5a2b, #c9a24b); }
+  .product-mine::before { background: linear-gradient(90deg, #000080, #4a56d6); }
+
+  .product-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .product-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    border-radius: 999px;
+    padding: 3px 11px;
+    flex: none;
+  }
+
+  .product-chess .product-badge { color: #7a4e22; background: #f3e6d2; }
+  .product-mine .product-badge { color: var(--mine); background: #e6e8f8; }
+
+  .product-art {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    flex: none;
+  }
+
+  .product-chess .product-art { background: #f6ecdd; color: var(--chess); }
+  .product-mine .product-art { background: #eaecfb; color: var(--mine); }
+
+  .product-card h3 { margin: 0 0 6px; font-size: 21px; letter-spacing: -0.2px; }
+
+  .product-en {
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin: 0 0 14px;
+  }
+
+  .product-card p.desc {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    color: #4a4f5b;
+  }
+
+  .product-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .product-meta span {
+    font-size: 12px;
+    color: var(--muted);
+    background: #f6f5f1;
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+
+  .product-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #f0eee8;
+  }
+
+  .product-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 10px;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+
+  .product-chess .link-primary {
+    background: var(--chess);
+    color: #fff;
+  }
+  .product-chess .link-primary:hover { background: #74491f; }
+
+  .product-mine .link-primary {
+    background: var(--mine);
+    color: #fff;
+  }
+  .product-mine .link-primary:hover { background: #000060; }
+
+  .link-secondary {
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+
+  .link-secondary:hover { border-color: #cfc8b8; background: #faf8f3; }
+
+  /* ============ Cases ============ */
+  .empty-state {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 66px 28px;
+    background: var(--surface);
+    border: 1px dashed #d9d3c6;
+    border-radius: 20px;
+  }
+
+  .empty-mark {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .empty-state strong { font-size: 17px; }
+  .empty-state p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 520px; }
+
+  /* ============ About ============ */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: start;
+  }
+
+  .about-copy p { margin: 0 0 16px; color: #454a56; font-size: 15.5px; }
+
+  .about-copy .company-en {
+    display: block;
+    margin-top: 22px;
+    font-size: 13px;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+  }
+
+  .about-points {
+    display: grid;
+    gap: 12px;
+  }
+
+  .about-point {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+
+  .about-point strong { display: block; font-size: 15px; margin-bottom: 3px; }
+  .about-point span { font-size: 13.5px; color: var(--muted); }
+
+  /* ============ Contact ============ */
+  .contact-panel {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(620px 300px at 88% 0%, rgba(217, 164, 65, 0.22), transparent 62%),
+      linear-gradient(150deg, #141821, #232833);
+    color: #fff;
+    border-radius: 24px;
+    padding: 52px 44px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .contact-panel h2 { margin: 0 0 10px; font-size: clamp(24px, 3vw, 31px); letter-spacing: -0.4px; }
+  .contact-panel p { margin: 0; color: rgba(255, 255, 255, 0.62); font-size: 14.5px; max-width: 520px; }
+
+  .contact-actions { display: flex; flex-direction: column; gap: 10px; }
+
+  .contact-actions .btn-primary { justify-content: center; }
+
+  .contact-note { font-size: 12.5px; color: rgba(255, 255, 255, 0.45); text-align: center; }
+
+  /* ============ Footer ============ */
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: 30px 0 38px;
+    background: var(--bg);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .footer-links { display: flex; gap: 18px; }
+  .footer-links a { text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 760px) {
+    .hero-inner { padding: 72px 24px 64px; }
+    .hero-points { margin-top: 46px; gap: 18px; }
+    section { padding: 66px 0; }
+    .about-grid { grid-template-columns: 1fr; gap: 28px; }
+    .contact-panel { padding: 38px 26px; }
+    .outsourcing { padding: 22px 24px; }
+    .nav { gap: 18px; font-size: 14px; }
+    .nav .nav-cta { padding: 8px 15px; }
+  }
+
+  @media (max-width: 560px) {
+    .header-inner { min-height: 60px; }
+    .brand-text span { display: none; }
+    .nav { width: 100%; justify-content: space-between; gap: 8px; }
+    .product-card { padding: 26px 22px 22px; }
+    .service-card { padding: 24px 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="武汉金豆子网络科技有限公司首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <ellipse cx="12" cy="13" rx="6.4" ry="7.6" fill="#d9a441"/>
+          <ellipse cx="9.8" cy="10.4" rx="2" ry="2.8" fill="#f2cf85"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>金豆子科技</strong>
+        <span>Jindouzi Soft</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="#services">主营业务</a>
+      <a href="#products">自营产品</a>
+      <a href="#about">关于我们</a>
+      <a href="#contact">联系我们</a>
+      <a class="nav-cta" href="#contact">业务咨询</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ==================== Hero ==================== -->
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow">武汉金豆子网络科技有限公司</span>
+      <h1>让好产品，<br>从想法一直走到<em>上线</em>。</h1>
+      <p class="hero-lead">
+        我们专注于移动应用的研发与交付，覆盖需求梳理、设计开发、测试上线与长期维护，
+        同时持续打造属于自己的产品。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#products">查看自营产品</a>
+        <a class="btn btn-ghost" href="#contact">聊聊你的项目</a>
+      </div>
+
+      <div class="hero-points">
+        <div class="hero-point">
+          <strong>APP 开发</strong>
+          <span>iOS · Android · 跨平台</span>
+        </div>
+        <div class="hero-point">
+          <strong>APP 上线</strong>
+          <span>上架合规 · 审核发布</span>
+        </div>
+        <div class="hero-point">
+          <strong>自营产品</strong>
+          <span>自主研发 · 持续运营</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Services ==================== -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">What We Do</span>
+        <h2>以 APP 为核心的研发与上线服务</h2>
+        <p>
+          从第一版原型到正式上架，我们把开发与发布打通，减少产品在交付链路上的损耗。
+        </p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card core">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="3"/>
+              <path d="M10 5.5h4M11 18.5h2"/>
+            </svg>
+          </div>
+          <h3>APP 开发</h3>
+          <p>从需求梳理、交互与视觉设计，到客户端与服务端开发，按阶段交付可验证的成果。</p>
+          <div class="tag-list">
+            <span class="tag">iOS</span>
+            <span class="tag">Android</span>
+            <span class="tag">跨平台</span>
+            <span class="tag">后台接口</span>
+          </div>
+        </article>
+
+        <article class="service-card core">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 16V4"/>
+              <path d="M7 9l5-5 5 5"/>
+              <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>
+            </svg>
+          </div>
+          <h3>APP 上线</h3>
+          <p>整理上架材料、隐私合规与审核要点，完成 App Store 及各应用市场的发布。</p>
+          <div class="tag-list">
+            <span class="tag">App Store</span>
+            <span class="tag">应用市场</span>
+            <span class="tag">隐私合规</span>
+            <span class="tag">版本发布</span>
+          </div>
+        </article>
+
+        <article class="service-card core">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z"/>
+            </svg>
+          </div>
+          <h3>自营项目</h3>
+          <p>自主立项、研发并运营产品，在真实市场中验证设计、技术与长期维护能力。</p>
+          <div class="tag-list">
+            <span class="tag">产品设计</span>
+            <span class="tag">持续迭代</span>
+            <span class="tag">用户运营</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="outsourcing">
+        <div>
+          <h3>软件外包与定制开发</h3>
+          <p>企业应用、小程序、工具软件等定制项目，按需提供从开发到交付的支持。</p>
+        </div>
+        <a href="#contact">咨询合作</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Products ==================== -->
+  <section id="products" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Our Products</span>
+        <h2>自营产品</h2>
+        <p>由团队自主设计、开发并持续维护的产品，已在 App Store 上线。</p>
+      </div>
+
+      <div class="product-grid">
+        <!-- 五马棋 -->
+        <article class="product-card product-chess">
+          <div class="product-top">
+            <div class="product-art" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="12.5" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="16" cy="16" r="5.2" fill="currentColor"/>
+                <path d="M16 3.5v5M16 23.5v5M3.5 16h5M23.5 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="product-badge">策略棋类</span>
+          </div>
+
+          <h3><a href="https://leon-zhangxb.github.io/five-horse-chess-pages/marketing/" target="_blank" rel="noopener" style="text-decoration:none;">五马棋</a></h3>
+          <p class="product-en">Five Horse Chess</p>
+          <p class="desc">
+            源于贵州仡佬族的传统棋类游戏。保留传统规则与棋盘韵味，同时提供清晰的引导与多种对弈模式，
+            让这项非遗棋类在手机与网页上都能轻松上手。
+          </p>
+          <div class="product-meta">
+            <span>iOS App</span>
+            <span>网页试玩</span>
+            <span>传统非遗棋类</span>
+          </div>
+
+          <div class="product-links">
+            <a class="link-primary" href="https://leon-zhangxb.github.io/five-horse-chess-pages/marketing/" target="_blank" rel="noopener">项目介绍</a>
+            <a class="link-secondary" href="https://leon-zhangxb.github.io/five-horse-chess-pages/game/" target="_blank" rel="noopener">在线试玩</a>
+            <a class="link-secondary" href="https://apps.apple.com/app/id6822191085" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </article>
+
+        <!-- 经典扫雷 -->
+        <article class="product-card product-mine">
+          <div class="product-top">
+            <div class="product-art" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect x="3.5" y="3.5" width="25" height="25" rx="5" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="16" cy="16" r="5" fill="currentColor"/>
+                <path d="M16 3.5v4M16 24.5v4M3.5 16h4M24.5 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="product-badge">经典益智</span>
+          </div>
+
+          <h3><a href="https://leon-zhangxb.github.io/minesweeper-pages/marketing/" target="_blank" rel="noopener" style="text-decoration:none;">经典扫雷 · 每日挑战</a></h3>
+          <p class="product-en">Minesweeper: Daily</p>
+          <p class="desc">
+            把跨越三十年的经典逻辑游戏装进口袋。无广告、无内购，随时开局；
+            每日挑战与 Game Center 排行榜，让每一次推理都有记录。
+          </p>
+          <div class="product-meta">
+            <span>iOS App</span>
+            <span>无广告</span>
+            <span>每日挑战</span>
+          </div>
+
+          <div class="product-links">
+            <a class="link-primary" href="https://leon-zhangxb.github.io/minesweeper-pages/marketing/" target="_blank" rel="noopener">项目介绍</a>
+            <a class="link-secondary" href="https://apps.apple.com/app/id6822191921" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Cases ==================== -->
+  <section id="cases">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Cases</span>
+        <h2>业务案例</h2>
+        <p>可公开的交付案例正在整理中。</p>
+      </div>
+
+      <div class="empty-state">
+        <div class="empty-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2.5h6.5A1.5 1.5 0 0 1 20 8v10.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/>
+          </svg>
+        </div>
+        <strong>案例整理中，敬请期待</strong>
+        <p>我们正在梳理过往项目资料。如需了解相关行业经验或可公开的案例，欢迎直接与我们联系。</p>
+        <a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);background:#fff;margin-top:10px;" href="#contact">联系我们</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== About ==================== -->
+  <section id="about" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">About Us</span>
+        <h2>关于我们</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            武汉金豆子网络科技有限公司是一家立足武汉的移动应用研发团队。我们以 APP 开发与上线为核心业务，
+            同时承接软件外包与定制开发项目。
+          </p>
+          <p>
+            除了为客户交付产品，我们也持续投入自营项目的研发与运营——五马棋与经典扫雷均已登陆 App Store。
+            这让团队始终处在真实的用户反馈与产品迭代之中，而不是只停留在项目交付层面。
+          </p>
+          <p>
+            我们更愿意把话说清楚、把进度讲明白，用可验证的版本推进合作。
+          </p>
+          <span class="company-en">Wuhan Jindouzi Network Technology Co., Ltd.</span>
+        </div>
+
+        <div class="about-points">
+          <div class="about-point">
+            <strong>开发与上线一体</strong>
+            <span>从研发到审核发布，减少跨环节沟通成本。</span>
+          </div>
+          <div class="about-point">
+            <strong>自研产品验证</strong>
+            <span>自有 App 持续运营，熟悉真实上架与维护流程。</span>
+          </div>
+          <div class="about-point">
+            <strong>长期维护</strong>
+            <span>交付不是终点，支持版本迭代与问题响应。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Contact ==================== -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-panel">
+        <div>
+          <h2>聊聊你的产品想法</h2>
+          <p>
+            APP 开发、应用上架或软件外包合作，欢迎发送需求简述、预期时间与预算范围，
+            我们会尽快回复。
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:1057194864@qq.com?subject=%E9%A1%B9%E7%9B%AE%E5%92%A8%E8%AF%A2">发送邮件咨询</a>
+          <span class="contact-note">1057194864@qq.com</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 武汉金豆子网络科技有限公司</span>
+    <div class="footer-links">
+      <a href="#services">主营业务</a>
+      <a href="#products">自营产品</a>
+      <a href="#about">关于我们</a>
+      <a href="#contact">联系我们</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
