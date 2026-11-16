@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minesweeper: Daily — No Ads. Daily Challenge｜经典扫雷·每日挑战</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.75;
+    color: #1c1c1e;
+    background: #faf9f6;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 22px 80px; }
+  h1 { font-size: 34px; line-height: 1.25; margin: 0 0 10px; letter-spacing: -0.5px; }
+  h2 { font-size: 21px; margin: 44px 0 14px; color: #000080; }
+  h3 { font-size: 16px; margin: 0 0 4px; color: #000080; }
+  p, li { font-size: 15.5px; color: #333; }
+  .hero { padding: 22px 0 6px; }
+  .tagline { font-size: 17px; color: #6b6257; margin: 0 0 24px; }
+  .cta {
+    display: inline-block;
+    background: #000080;
+    color: #fff;
+    text-decoration: none;
+    font-size: 15.5px;
+    font-weight: 600;
+    padding: 12px 22px;
+    border-radius: 12px;
+  }
+  .cta:hover { background: #000060; }
+  .hint { font-size: 12.5px; color: #8a8378; margin-top: 10px; }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 6px; }
+  .card {
+    background: #fff;
+    border: 1px solid #ece6da;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .card p { margin: 4px 0 0; font-size: 14.5px; color: #55504a; }
+  .card.daily { border-color: #b9c4ff; background: #f7f8ff; }
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #000080;
+    background: #e8e8f0;
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 6px;
+  }
+  .card.daily .badge { background: #dfe4ff; }
+  ul.features { padding-left: 22px; }
+  ul.features li { margin: 6px 0; }
+  .quote {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-left: 4px solid #000080;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 14.5px;
+    color: #55504a;
+  }
+  hr.divider { border: none; border-top: 1px solid #e5dfd3; margin: 52px 0 40px; }
+  a { color: #1a66b3; }
+  footer { font-size: 12.5px; color: #8a8378; margin-top: 44px; }
+  @media (min-width: 560px) { .cards { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<!-- ==================== Hero ==================== -->
+<div class="hero">
+  <h1>Minesweeper: Daily</h1>
+  <p class="tagline">The legendary logic puzzle &mdash; five classic levels, a new
+  Daily Challenge every day, and three visual themes to play it your way.
+  Pure reasoning, in your pocket.</p>
+  <a class="cta" href="https://apps.apple.com/app/id6822191921">Download on the App Store</a>
+</div>
+
+<!-- ==================== Difficulty cards ==================== -->
+<h2>Five Classic Levels &mdash; Plus Daily &amp; Custom Boards</h2>
+<div class="cards">
+  <div class="card">
+    <span class="badge">Beginner</span>
+    <h3>Beginner — 9&times;9, 10 mines</h3>
+    <p>The classic first step. Small board, few mines, perfect for learning the
+    rules and building confidence.</p>
+  </div>
+  <div class="card">
+    <span class="badge">Intermediate</span>
+    <h3>Intermediate — 9&times;12, 20 mines</h3>
+    <p>A gentle step up that sharpens pattern reading without overwhelming you.</p>
+  </div>
+  <div class="card">
+    <span class="badge">Expert</span>
+    <h3>Expert — 9&times;16, 30 mines</h3>
+    <p>Taller board, denser mines. Demands careful flagging and a sharp eye for
+    numeric patterns.</p>
+  </div>
+  <div class="card">
+    <span class="badge">Ultra</span>
+    <h3>Ultra — 12&times;21, 50 mines</h3>
+    <p>The largest standard board, shaped for portrait phones: bigger cells, more
+    room to plan, every click matters.</p>
+  </div>
+  <div class="card">
+    <span class="badge">Hell</span>
+    <h3>Hell — 16&times;30, 99 mines</h3>
+    <p>480 cells, 99 mines, one wrong move ends it all. The ultimate endurance
+    test for veteran players.</p>
+  </div>
+  <div class="card daily">
+    <span class="badge">Daily</span>
+    <h3>Daily Challenge — 10&times;16, 33 mines</h3>
+    <p>One board for the whole world, generated from the date. Same layout for
+    everyone, resets at midnight &mdash; race the daily leaderboard and keep your
+    streak alive.</p>
+  </div>
+  <div class="card">
+    <span class="badge">Custom</span>
+    <h3>Custom — your size, your mines</h3>
+    <p>Pick any board from 9&ndash;36 columns by 9&ndash;64 rows, and any mine
+    count from 1 up to cells&nbsp;&minus;&nbsp;1.</p>
+  </div>
+</div>
+
+<!-- ==================== Features ==================== -->
+<h2>Why You&rsquo;ll Love It</h2>
+<ul class="features">
+  <li><strong>Three visual themes</strong> &mdash; iOS, Candy, and Neon. Drag the
+  slider and the board re-skins live as you drag.</li>
+  <li><strong>A new Daily Challenge every day</strong> &mdash; one shared board for
+  all players, a daily leaderboard, and an &ldquo;Unbroken Streak&rdquo; achievement
+  at 7, 30, and 100 days.</li>
+  <li><strong>Classic rules, faithfully kept</strong> &mdash; first-tap safety, chord
+  tap, long-press or flag-mode flagging, hint button, and the smiley reset.</li>
+  <li><strong>Smoothed-out game feel</strong> &mdash; cascading ripple reveals,
+  explosion shake, and flag-drop animations that make every move feel physical.</li>
+  <li><strong>A little personality</strong> &mdash; the app talks to you: a line on
+  cold launch, and a personal remark after every win or loss.</li>
+  <li><strong>Sound that fits</strong> &mdash; background music and game effects,
+  each with its own toggle.</li>
+  <li><strong>Game Center, if you want it</strong> &mdash; six leaderboards (five
+  difficulties plus a daily board) and seven achievements. Entirely optional; the
+  game is complete without it.</li>
+  <li><strong>Pause &amp; resume</strong> automatically when the app goes to
+  background, so your timer never cheats you.</li>
+  <li><strong>Haptic feedback</strong> on flag, win, and loss, so the game feels
+  alive in your hands.</li>
+  <li><strong>Records that matter to you</strong> &mdash; best time per difficulty,
+  plus daily records and your current streak, all tracked locally.</li>
+  <li><strong>16 interface languages</strong>, following your system language.</li>
+  <li><strong>Fully playable offline</strong> &mdash; no ads, no analytics, no
+  third-party tracking. Game Center is the only optional network feature.</li>
+  <li><strong>Portrait &amp; landscape</strong> on iPhone and iPad.</li>
+</ul>
+
+<!-- ==================== New in 1.1 ==================== -->
+<h2>New in 1.1</h2>
+<ul class="features">
+  <li>Daily Challenge with a worldwide board, daily leaderboard, and streak achievement</li>
+  <li>Theme slider: iOS, Candy, and Neon, with live preview</li>
+  <li>Emotional lines on cold launch and after every result</li>
+  <li>Background music and game sound effects with independent toggles</li>
+  <li>Cascading reveals, explosion shake, and flag-drop animations</li>
+  <li>Ultra and Daily boards reshaped for portrait phones &mdash; bigger cells, easier taps</li>
+  <li>Statistics now include Daily Challenge streak and today&rsquo;s best</li>
+</ul>
+
+<!-- ==================== Heritage ==================== -->
+<h2>More Than a Game</h2>
+<p>Minesweeper has been a fixture of personal computing since the early 1990s.
+Microsoft&rsquo;s 1992 Windows 3.1 release made it a household name, and the
+1995 Windows 95 version &mdash; with its smiley face, mine counter, and 99-mine
+expert board &mdash; is the one most people remember. Generations of office
+workers, students, and travelers have sharpened their logic on this grid.</p>
+<div class="quote">This app keeps the 1995 rules intact on modern iOS: first-click
+safety, the same chord-tap shortcut, the same smiley reset &mdash; rebuilt in SwiftUI,
+with three visual themes so you can play it as classic, candy, or neon as you like.</div>
+
+<hr class="divider">
+
+<!-- ==================== 中文 ==================== -->
+<h2>经典扫雷·每日挑战 — 三十年的逻辑，装进口袋</h2>
+<p>扫雷（Minesweeper）是 20 世纪 90 年代最广为人知的单人逻辑游戏之一。
+1992 年随 Windows 3.1 进入大众视野，1995 年随 Windows 95 一同推出的版本——
+笑脸表情、地雷计数器与 99 雷的专家级棋盘——成为一代人共同的电脑记忆。</p>
+<p>本应用以 SwiftUI 重建这份经典：5 种固定难度（9&times;9 至 16&times;30）+
+无限自定义，并新增<strong>每日挑战</strong>——每天一块全球同题棋盘，完成后可冲击
+每日排行榜、累计连续挑战天数；<strong>三种视觉主题</strong>（iOS / 果冻 / 霓虹）
+可拖动滑块实时预览；首次点击安全、长按插旗、和弦点击、灯泡提示、暂停恢复与触觉反馈
+一应俱全；另有情绪化台词、背景音乐与音效独立开关。支持 16 种界面语言、完全离线可玩、
+无广告无内购；Game Center 排行榜与成就为可选功能。让这款跨越三十年的经典，
+在 iPhone 与 iPad 上以你喜欢的模样焕发新生。</p>
+
+<h2>Links</h2>
+<ul>
+  <li><a href="../privacy-policy/">Privacy Policy / 隐私政策</a></li>
+  <li><a href="../support/">Support / 技术支持</a></li>
+</ul>
+
+<footer>&copy; 2026 Wuhan Jindouzi Technology Co., Ltd.
+All rights reserved.<br>
+This page is the official marketing page for the Minesweeper iOS app.<br>
+本页面为经典扫雷 iOS 应用的官方宣传页。</footer>
+
+</main>
+</body>
+</html>
